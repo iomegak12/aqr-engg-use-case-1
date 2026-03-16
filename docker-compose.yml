@@ -1,0 +1,57 @@
+name: use-case-1
+
+services:
+
+  # ── Back-end: FastAPI Customer API ──────────────────────────────────────────
+  customer-api:
+    build:
+      context: ./back-end
+      dockerfile: Dockerfile
+    image: aqr-customer-api:latest
+    container_name: customer-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./back-end/.env
+    networks:
+      - app-network
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+  # ── Front-end: Vite SPA served by Nginx ────────────────────────────────────
+  customer-portal:
+    build:
+      context: ./front-end
+      dockerfile: Dockerfile
+      args:
+        # /api is a relative path — browser calls localhost:80/api/...
+        # nginx proxies those requests to customer-api:8000 internally.
+        VITE_API_BASE_URL: /api
+    image: customer-portal:latest
+    container_name: customer-portal
+    ports:
+      - "80:80"
+    env_file:
+      - ./front-end/.env
+    networks:
+      - app-network
+    depends_on:
+      customer-api:
+        condition: service_healthy
+    restart: unless-stopped
+
+# ── Shared bridge network ────────────────────────────────────────────────────
+networks:
+  app-network:
+    driver: bridge

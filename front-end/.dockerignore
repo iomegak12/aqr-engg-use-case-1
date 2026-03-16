@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+
+# Build output (rebuilt inside the container)
+dist/
+dist-ssr/
+
+# Local environment files — never bake secrets into an image
+.env
+.env.local
+.env.*.local
+
+# Logs
+logs/
+*.log
+
+# Editor / OS artefacts
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Git metadata
+.git/
+.gitignore
+
+# Docker files (not needed inside the image)
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Docs not needed at runtime
+README.md
+CHANGELOG.md
+TROUBLESHOOTING.md
+LICENSE

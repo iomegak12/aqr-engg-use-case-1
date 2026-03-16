@@ -1,0 +1,13 @@
+services:
+  customer-portal:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        # Override to point at your production backend
+        VITE_API_BASE_URL: http://localhost:8000
+    image: customer-portal:latest
+    container_name: customer-portal
+    ports:
+      - "3000:80"
+    restart: unless-stopped
