@@ -1,0 +1,13 @@
+[project]
+name = "back-end"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "art>=6.2",
+    "colorama>=0.4.6",
+    "fastapi>=0.115.0",
+    "pydantic-settings>=2.4.0",
+    "python-dotenv>=1.0.0",
+    "slowapi>=0.1.9",
+    "uvicorn[standard]>=0.30.0",
+]

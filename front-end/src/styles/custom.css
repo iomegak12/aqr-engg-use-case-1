@@ -1,0 +1,245 @@
+/* =============================================================
+   REDIVAC Customer Portal — Custom Theme
+   Palette  : Indigo Blue (#3d52a0) + White
+   Font     : Roboto, 12px base
+   Built on : Tabler v1.3.2 (Bootstrap 5.3)
+   ============================================================= */
+
+/* ---- CSS Variable Overrides -------------------------------- */
+:root {
+  --tblr-primary:         #3d52a0;
+  --tblr-primary-rgb:     61, 82, 160;
+  --tblr-primary-darken:  #2f3f7d;
+  --tblr-primary-lt:      #eaecf8;
+  --tblr-primary-lt-rgb:  234, 236, 248;
+  --tblr-font-sans-serif: 'Roboto', system-ui, sans-serif;
+
+  --sidebar-full-width:   210px;
+  --sidebar-icon-width:   50px;
+  --topnav-height:        48px;
+}
+
+/* ---- Base Typography --------------------------------------- */
+html,
+body {
+  font-family: 'Roboto', system-ui, sans-serif;
+  font-size: 12px;
+}
+
+.btn,
+.form-control,
+.form-select,
+.table,
+.card,
+.nav-link,
+.badge,
+.alert,
+.list-group-item {
+  font-size: 12px;
+}
+
+/* ---- Full-height Page Layout ------------------------------ */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+/* ---- Sidebar ---------------------------------------------- */
+.app-sidebar {
+  flex-shrink: 0;
+  overflow: hidden;
+  transition: width 0.2s ease;
+  border-right: 1px solid var(--tblr-border-color);
+  background-color: var(--tblr-bg-surface);
+  display: flex;
+  flex-direction: column;
+}
+
+.app-sidebar.sidebar-expanded {
+  width: var(--sidebar-full-width);
+}
+
+.app-sidebar.sidebar-collapsed {
+  width: var(--sidebar-icon-width);
+}
+
+.sidebar-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  text-decoration: none;
+  color: var(--tblr-body-color);
+  border-radius: 4px;
+  margin: 2px 6px;
+  transition: background-color 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+
+.app-sidebar.sidebar-collapsed .sidebar-nav-link {
+  justify-content: center;
+  padding: 8px 0;
+  margin: 2px 4px;
+}
+
+.sidebar-nav-link:hover {
+  background-color: var(--tblr-primary-lt);
+  color: var(--tblr-primary);
+}
+
+.sidebar-nav-link.active {
+  background-color: var(--tblr-primary-lt);
+  color: var(--tblr-primary);
+  font-weight: 500;
+}
+
+.sidebar-nav-link .sidebar-icon {
+  flex-shrink: 0;
+  width: 22px;
+  text-align: center;
+  font-size: 1.05rem;
+}
+
+.sidebar-nav-link .sidebar-label {
+  font-size: 12px;
+  overflow: hidden;
+}
+
+.sidebar-toggle-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-top: 1px solid var(--tblr-border-color);
+  background: transparent;
+  cursor: pointer;
+  color: var(--tblr-muted);
+  padding: 8px;
+  width: 100%;
+  transition: color 0.15s, background-color 0.15s;
+}
+
+.sidebar-toggle-btn:hover {
+  color: var(--tblr-primary);
+  background-color: var(--tblr-primary-lt);
+}
+
+/* ---- Page Wrapper ----------------------------------------- */
+.app-content {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+}
+
+/* ---- Top Navbar ------------------------------------------- */
+.app-topnav {
+  background-color: var(--tblr-primary) !important;
+  min-height: var(--topnav-height);
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.app-topnav .topnav-link {
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  color: rgba(255, 255, 255, 0.78) !important;
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.app-topnav .topnav-link:hover {
+  color: #fff !important;
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.app-topnav .topnav-link.active-link {
+  color: #fff !important;
+  background-color: rgba(255, 255, 255, 0.2);
+  font-weight: 500;
+}
+
+.app-topnav .brand-text {
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.4px;
+}
+
+/* ---- Health Badge ----------------------------------------- */
+.health-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+.health-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.health-dot.ok      { background-color: #51cf66; }
+.health-dot.down    { background-color: #ff6b6b; }
+.health-dot.unknown { background-color: #adb5bd; }
+
+/* ---- Buttons ---------------------------------------------- */
+.btn-primary {
+  --bs-btn-bg:           var(--tblr-primary);
+  --bs-btn-border-color: var(--tblr-primary);
+  --bs-btn-hover-bg:       var(--tblr-primary-darken);
+  --bs-btn-hover-border-color: var(--tblr-primary-darken);
+  --bs-btn-active-bg:      var(--tblr-primary-darken);
+}
+
+/* ---- Cards ------------------------------------------------ */
+.card-header {
+  background-color: #f8f9ff;
+}
+
+[data-bs-theme='dark'] .card-header {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+/* ---- Tables ----------------------------------------------- */
+.table th {
+  font-weight: 600;
+  color: var(--tblr-primary);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+/* ---- Page Header ------------------------------------------ */
+.page-section-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--tblr-primary);
+  margin-bottom: 2px;
+}
+
+.page-section-divider {
+  border: 0;
+  border-top: 1px solid var(--tblr-border-color);
+  margin-top: 8px;
+  margin-bottom: 0;
+}
