@@ -1,0 +1,9 @@
+# ── secrets.tfvars.example ───────────────────────────────────────────────────
+# Copy this file to secrets.tfvars and fill in the real value.
+# Then apply with:
+#   terraform apply -var-file="secrets.tfvars"
+#
+# IMPORTANT: secrets.tfvars is listed in .gitignore.
+#            NEVER commit a file that contains the real api_key value.
+
+api_key = "your-secret-api-key-here"
